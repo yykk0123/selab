@@ -1,0 +1,12 @@
+[project]
+name = "hezhang"
+version = "1.0.0"
+description = "UML-based shared bookkeeping terminal application"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

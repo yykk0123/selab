@@ -17,9 +17,11 @@ class IdentityService:
 
     @staticmethod
     def _derive(password, salt):
-        return hashlib.pbkdf2_hmac(
-            "sha256", password.encode("utf-8"), bytes.fromhex(salt), 260000
-        ).hex()
+        try:
+            encoded = password.encode("utf-8")
+        except UnicodeEncodeError as exc:
+            raise DomainError("密码包含无效 Unicode 字符") from exc
+        return hashlib.pbkdf2_hmac("sha256", encoded, bytes.fromhex(salt), 260000).hex()
 
     @staticmethod
     def _token_hash(token):

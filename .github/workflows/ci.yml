@@ -1,0 +1,37 @@
+name: Hezhang Lab4 CI
+# 每次推送和拉取请求均运行，包括非 main 分支。
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12', '3.13', '3.14']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk xvfb
+          python -m pip install -r lab4/requirements-dev.txt
+      # 虚拟显示器保证原生窗口测试也执行。
+      - name: Unit and integration tests
+        run: xvfb-run -a python -m coverage run --branch --source=hezhang -m unittest discover -v
+      - name: Validate money subfunction coverage
+        run: |
+          python -m coverage report --include='hezhang/common.py' --fail-under=80
+          python -m coverage json -o coverage.json
+      - name: Lint
+        run: python -m ruff check hezhang tests
+      - name: Upload coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.python-version }}
+          path: coverage.json

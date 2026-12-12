@@ -36,7 +36,10 @@ def timestamp(value):
         raise DomainError("时间必须是 ISO 8601 格式") from exc
     if parsed.tzinfo is None:
         raise DomainError("时间必须包含时区，例如 +08:00")
-    return parsed.astimezone(UTC).isoformat()
+    try:
+        return parsed.astimezone(UTC).isoformat()
+    except (OverflowError, ValueError) as exc:
+        raise DomainError("时间转换为 UTC 后超出支持范围") from exc
 
 
 def text(value, label, maximum=200):
@@ -106,8 +109,8 @@ def split_amount(total, participants, mode="equal", values=None):
         ratios = [Decimal(str(values[person])) for person in participants]
     except InvalidOperation as exc:
         raise DomainError("比例必须是数字") from exc
-    if any(not ratio.is_finite() or ratio < 0 for ratio in ratios):
-        raise DomainError("比例必须为非负有限数")
+    if any(not ratio.is_finite() or not 0 <= ratio <= 100 for ratio in ratios):
+        raise DomainError("比例必须为 0 至 100 的有限数")
     if sum(ratios) != 100:
         raise DomainError("比例之和必须为 100")
     amounts = [int(total * ratio / 100) for ratio in ratios]

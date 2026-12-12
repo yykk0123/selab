@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+*.db
+*.db-wal
+*.db-shm
+.ruff_cache/
+.venv/
+
+# Local experiment deliverables and generated evidence
+.coverage
+coverage.json
+output/
+tmp/
+*.pdf
+*.zip
+Context_Design.md
+docs/实验三实现说明.md
+agents.md
+UI设计源文件/
+
+# Keep executable lab tests; reports and analysis stay local.
+lab4/*
+!lab4/requirements-dev.txt
+!lab4/fixtures/
+!lab4/test/
+lab4/test/*
+!lab4/test/fuzz_validation.py
+!lab4/test/corpus/
+!lab4/test/crashes/
