@@ -21,6 +21,7 @@ UI设计源文件/
 # Keep executable lab tests; reports and analysis stay local.
 lab4/*
 !lab4/requirements-dev.txt
+!lab4/requirements-ci.txt
 !lab4/fixtures/
 !lab4/test/
 lab4/test/*

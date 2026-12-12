@@ -20,7 +20,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y python3-tk xvfb
-          python -m pip install -r lab4/requirements-dev.txt
+          python -m pip install -r lab4/requirements-ci.txt
       # 虚拟显示器保证原生窗口测试也执行。
       - name: Unit and integration tests
         run: xvfb-run -a python -m coverage run --branch --source=hezhang -m unittest discover -v

@@ -1,0 +1,4 @@
+# Unit/integration tests use the standard-library unittest runner.
+# Fuzzing, security analysis and report generation are separate local tasks.
+coverage==7.18.0
+ruff==0.17.7
